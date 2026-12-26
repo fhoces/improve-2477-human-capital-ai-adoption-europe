@@ -1,0 +1,35 @@
+TABLE 1 (ours, single precision as in Stata storage)
+  col 1: Tertiary2012=0.1855 (0.0244)  N=267 (before singleton drop 267)  R2=0.2765
+  col 2: Tertiary2012=0.0836 (0.0421)  N=267 (before singleton drop 267)  R2=0.8298
+  col 3: Tertiary2012=0.0970 (0.0473)  Secondary2012=0.0164 (0.0300)  N=267 (before singleton drop 267)  R2=0.8300
+  col 4: Firms50=0.1034 (0.0279)  N=88 (before singleton drop 88)  R2=0.2147
+  col 5: Firms50=0.1237 (0.0620)  N=88 (before singleton drop 88)  R2=0.8718
+  col 6: Firms50=0.1324 (0.0684)  Firms25=0.0047 (0.0579)  Firms10=-0.0735 (0.0588)  N=88 (before singleton drop 88)  R2=0.8791
+
+MEANS: tertiary 2012 0.26682, AI 0.06479 (N 267); firms >50% 0.28447, AI 0.07022 (N 88)
+MAIN: share col 2 = 0.34409 (paper 0.345); share col 5 = 0.50123 (paper 0.502)
+WRONG VARIANTS (frozen list):
+  col1 coefficient, 34.5 formula: 0.7639  outside the band of 0.345
+  col3 coefficient, 34.5 formula: 0.3995  outside the band of 0.345
+  col4 coefficient, 50.2 formula: 0.4188  outside the band of 0.502
+  col6 coefficient, 50.2 formula: 0.5363  outside the band of 0.502
+  col5 with AI mean of the 267 sample: 0.5432  outside the band of 0.502
+DIAGNOSTICS (other readings of 'explains', not the headline):
+  (a) printed rounded inputs: 0.084*26.7/6.5 = 0.3450; col 5 with rounded coef and our rounded means: 0.5031
+  (a2) printed coefficients (0.084, 0.124) with our unrounded means: col 2 0.3459, col 5 0.5024
+  (b) col 5 with AI mean of 267 sample: 0.5432
+  col 2: (c) variance share 0.0561; (d) ratio of fitted ranges 0.1513
+  col 5: (c) variance share 0.3075; (d) ratio of fitted ranges 0.2922
+  (e) double precision: col 2 0.344091, col 5 0.501227
+INFO: {'firm_cells': 101, 'firm_rows_raw': 1696, 'edu_cells': 370, 'ai_cells': 324}
+
+AUTHORS' INTERMEDIATE OUTPUTS (free targets, compared after the run)
+  col 1 TertiaryL_5_82012: ours 0.1854866 (0.0244084)  log 0.1854866 (0.0244084)
+  col 2 TertiaryL_5_82012: ours 0.0835546 (0.0421405)  log 0.0835546 (0.0421405)
+  col 3 TertiaryL_5_82012: ours 0.0970053 (0.0473335)  log 0.0970053 (0.0473335)
+  col 3 SecondaryL_3_42012: ours 0.0164008 (0.0300346)  log 0.0164008 (0.0300346)
+  col 4 Share_firms50tertiary: ours 0.1033859 (0.0279429)  log 0.1033859 (0.0279429)
+  col 5 Share_firms50tertiary: ours 0.1237193 (0.0620452)  log 0.1237193 (0.0620452)
+  col 6 Share_firms50tertiary: ours 0.1323875 (0.0684485)  log 0.1323875 (0.0684485)
+  col 6 Share_firms25tertiary: ours 0.0047489 (0.0578631)  log 0.0047489 (0.0578631)
+  col 6 Share_firms10tertiary: ours -0.0734788 (0.0588484)  log -0.0734788 (0.0588484)

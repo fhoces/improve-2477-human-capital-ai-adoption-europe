@@ -1,0 +1,47 @@
+PASS	N col 1	ours=267	target=267	gate
+PASS	N col 2	ours=267	target=267	gate
+PASS	N col 3	ours=267	target=267	gate
+PASS	N col 4	ours=88	target=88	gate
+PASS	N col 5	ours=88	target=88	gate
+PASS	N col 6	ours=88	target=88	gate
+PASS	b_col1	ours=0.18549	target=0.185	secondary
+PASS	se_col1	ours=0.02441	target=0.024	secondary
+PASS	r2_col1	ours=0.27651	target=0.277	secondary
+PASS	b_col2	ours=0.08355	target=0.084	gate
+PASS	se_col2	ours=0.04214	target=0.042	gate
+PASS	r2_col2	ours=0.82981	target=0.83	secondary
+PASS	b_col3	ours=0.09701	target=0.097	secondary
+PASS	se_col3	ours=0.04733	target=0.047	secondary
+PASS	b_col3_sec	ours=0.01640	target=0.016	secondary
+PASS	se_col3_sec	ours=0.03003	target=0.03	secondary
+PASS	r2_col3	ours=0.83004	target=0.83	secondary
+PASS	b_col4	ours=0.10339	target=0.103	secondary
+PASS	se_col4	ours=0.02794	target=0.028	secondary
+PASS	r2_col4	ours=0.21471	target=0.215	secondary
+PASS	b_col5	ours=0.12372	target=0.124	gate
+PASS	se_col5	ours=0.06205	target=0.062	gate
+PASS	r2_col5	ours=0.87184	target=0.872	secondary
+PASS	b_col6	ours=0.13239	target=0.132	secondary
+PASS	se_col6	ours=0.06845	target=0.068	secondary
+PASS	b_col6_25	ours=0.00475	target=0.005	secondary
+FAIL	b_col6_10	ours=-0.07348	target=-0.074	secondary
+PASS	r2_col6	ours=0.87909	target=0.879	secondary
+PASS	mean tertiary (N 267)	ours=0.26682	target=0.267	gate
+PASS	mean AI (N 267)	ours=0.06479	target=0.065	gate
+PASS	MAIN share_col2	ours=0.34409	target=0.345	band 4% [0.3312, 0.3588]; rounding required: False; rounds to printed: False
+PASS	MAIN share_col5	ours=0.50123	target=0.502	band 4% [0.4819, 0.5221]; rounding required: False; rounds to printed: False
+PASS	single vs double, share col 2	ours=0.34409094 vs 0.34409100	target=< 0.000005 apart	precision
+PASS	single vs double, share col 5	ours=0.50122721 vs 0.50122720	target=< 0.000005 apart	precision
+PASS	log mean AI (267)	ours=0.0647903 N=267	target=0.0647903 N=267	intermediate
+PASS	log mean tertiary (267)	ours=0.2668165 N=267	target=0.2668165 N=267	intermediate
+PASS	log mean AI (88)	ours=0.0702159 N=88	target=0.0702159 N=88	intermediate
+PASS	log mean firms>50% (88)	ours=0.2844675 N=88	target=0.2844675 N=88	intermediate
+PASS	log regression col 1	ours=N=267 R2=0.2765	target=N=267 R2=0.2765	intermediate: N, R2 at 4 decimals, every coefficient and SE less than 0.000005 apart
+PASS	log regression col 2	ours=N=267 R2=0.8298	target=N=267 R2=0.8298	intermediate: N, R2 at 4 decimals, every coefficient and SE less than 0.000005 apart
+PASS	log regression col 3	ours=N=267 R2=0.8300	target=N=267 R2=0.83	intermediate: N, R2 at 4 decimals, every coefficient and SE less than 0.000005 apart
+PASS	log regression col 4	ours=N=88 R2=0.2147	target=N=88 R2=0.2147	intermediate: N, R2 at 4 decimals, every coefficient and SE less than 0.000005 apart
+PASS	log regression col 5	ours=N=88 R2=0.8718	target=N=88 R2=0.8718	intermediate: N, R2 at 4 decimals, every coefficient and SE less than 0.000005 apart
+PASS	log regression col 6	ours=N=88 R2=0.8791	target=N=88 R2=0.8791	intermediate: N, R2 at 4 decimals, every coefficient and SE less than 0.000005 apart
+PASS	firm table cell by cell	ours=101 cells	target=101 cells	intermediate: cells in one only 0; largest difference 0.00e+00
+PASS	education table cell by cell	ours=370 cells	target=370 cells	intermediate: cells in one only 0; largest difference 0.00e+00
+PASS	AI Sheet 1 vs authors' AIdata tab (E_AI_PANY)	ours=324 cells	target=same values	intermediate: cells that differ 0

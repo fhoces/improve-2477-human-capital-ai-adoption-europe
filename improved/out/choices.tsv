@@ -1,0 +1,15 @@
+choice	option_taken	why	place_in_paper
+Share formula	coefficient x mean of the human-capital measure / mean of AI adoption, means over the estimation sample	Worked out this way in the text: 0.084 x 26.7 / 6.5 = 34.5	Section 3.2
+Coefficients behind the two shares	Table 1 column 2 (34.5) and column 5 (50.2)	The text says "based on the results in columns (2) and (5)"	Section 3.2
+AI mean for the 50.2 share	mean over the 88 cells of column 5	"The equivalent calculation"; the authors' script prints this mean just before Table 1; the 267-cell mean (6.5) is a diagnostic	Section 3.2
+Rounded or unrounded inputs to the shares	unrounded	Fixed before the run; the printed 34.5 uses the rounded 0.084, 26.7 and 6.5, and the printed 50.2 fits the rounded 0.124 with unrounded means (diagnostics a and a2)	Section 3.2
+Values read	Eurostat's own export tabs ("Sheet 1") of the three workbooks, not the authors' reshaped tabs	Raw agency tables; the reshaped tabs were checked to hold the same values	Section 2.1
+Release of the Eurostat tables	the authors' exports: ISOC_EB_AIN2 updated 05/01/2023, EDAT_LFS_9910 updated 27/09/2022, INN_CIS12_EDUC updated 17/11/2022	The current release no longer carries the 2021 indicator under the same code	Section 2.1
+Industry crosswalks	read from the authors' Crosswalk_NACE.xlsx (sheets Nace2 and Nace1) and the industry codes of their AIdata tab	Not stated in the paper; the authors' files are the only source	Section 2.1 (not stated)
+Country crosswalk for the firm file	read from the authors' Crosswalk_Countries.xlsx; France has no firm data	As in the authors' script	not stated
+Missing values	":" is missing; a row with all classes (firm) or all levels of a year (education) missing is dropped; other missing values are set to 0	As in the authors' script	not stated
+University education 2012	(levels 3-8) minus (levels 3-4), in shares	As in the authors' script	Section 2.1
+Firms with more than half university	(50-74% + 75% and over) / all seven classes, 2020	As in the authors' script; the paper says the first year available is 2020	Section 2.1
+EU aggregate	EU27_2020 cells dropped; every other country in both files kept, also outside the EU	As in the authors' script	not stated
+Fixed effects and errors	country and industry dummies (same as the absorbed effects), singletons dropped (none found), robust errors HC1	As in the authors' script	Table 1 notes
+Precision	the generated variables stored in single precision as Stata does; double precision gives shares less than 0.000005 apart	Stata stores generated variables as float	not stated

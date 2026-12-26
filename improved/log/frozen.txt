@@ -1,0 +1,99 @@
+FROZEN CHOICES, study 2477: "The Role of Human-Capital in Artificial Intelligence Adoption", B. Brey and E. van der Marel,
+Economics Letters 244 (2024) 111949, doi 10.1016/j.econlet.2024.111949. Written 2026-12-26 11:36 PST, before any number of ours was computed.
+
+1. MAIN NUMBERS AND THEIR PLACE
+   Section 3.2 ("Implication") of the paper, and the abstract: human capital "explains about 34.5 %" of AI adoption (from Table 1, column 2)
+   and "50.2 %" (from Table 1, column 5, firms with more than half of their workforce with a university degree).
+   The step from the coefficients to the shares is in the text only, in no script of the authors. We write it from the text.
+   Level rests on these two numbers (a result about AI adoption).
+
+2. THE SHARE FORMULA (frozen reading)
+   Section 3.2 takes the means of 26.7 percentage points (university education) and 6.5 (AI adoption) and says that, with the
+   coefficient, human capital explains about 34.5 percent. 0.084 x 26.7 / 6.5 = 0.3450. So:
+       share_k = b_k x mean(X_k) / mean(AI), means taken over the estimation sample of column k.
+   34.5: b = column (2) coefficient on university education 2012; X = tertiary share 2012; sample N = 267.
+   50.2: b = column (5) coefficient on firms >50% university; X = share of firms with >=50% university employees (2020); sample N = 88;
+         mean(AI) over the same 88 cells ("the equivalent calculation"; the do-file's second `sum` line restricts to this sample).
+   Primary: unrounded coefficient and unrounded means.
+   Diagnostics only (marked as such, never the headline): (a) printed rounded inputs (0.084, 26.7, 6.5; 0.124 with our rounded means);
+   (b) 50.2 with mean(AI) of the 267-cell sample instead of the 88-cell sample; (c) variance share b^2 Var(X)/Var(AI) in the sample;
+   (d) ratio of fitted ranges b (max X - min X) / (max AI - min AI); (e) all of the above in double precision throughout.
+
+3. MATCH RULE
+   Each share within 4 percent of its printed value: 34.5 -> [33.12, 35.88]; 50.2 -> [48.19, 52.21]. Same direction (positive).
+   Wrong variants computed in the same run with the same formula: the coefficients of columns (1), (3), (4), (6) with their own samples'
+   means; the 50.2 with the 267-sample AI mean. If any wrong variant also lands in a band, that share must round to the printed digits
+   (34.5 or 50.2) to count as a match.
+   Gates before the shares count: N = 267 (columns 1 to 3) and N = 88 (columns 4 to 6) exactly; coefficients of columns (2) and (5)
+   round to 0.084 and 0.124 at three decimals, with robust standard errors rounding to 0.042 and 0.062; the sample means round to 26.7
+   (tertiary, N 267) and 6.5 (AI, N 267). Other Table 1 cells (columns 1, 3, 4, 6, and R2) are secondary checks at three decimals.
+
+4. INPUTS (address and release)
+   Package: "Replication files" linked beside the article on Bjoern Brey's research page, https://sites.google.com/view/bjoernbrey/research
+   (RAR archive on Dropbox, downloaded 2026-12-24, sha256 4b8b6ae5...2478). Files used, from Replication/Source/:
+   - Eurostat_AI.xlsx, sheet "Sheet 1": Eurostat data browser export of ISOC_EB_AIN2 (custom_5540796), "Artificial intelligence by NACE
+     Rev.2 activity", enterprises with 10+ persons employed, percentage of enterprises, 2021; last update 05/01/2023, extracted 26/03/2023.
+     Variable E_AI_PANY (uses AI for at least one purpose).
+   - Employees_by_Education_2012_20.xlsx, sheet "Sheet 1": EDAT_LFS_9910 (custom_4316251), employees by educational attainment and NACE
+     Rev. 2 section, ages 15-64, percent; last update 27/09/2022, extracted 27/12/2022. Years 2012 and 2020.
+   - Enterprises_by_university_employment_All_NACE.xlsx, sheet "Sheet 1": INN_CIS12_EDUC (custom_4315983), enterprises by percentage of
+     employees with university education, number, 2020; last update 17/11/2022, extracted 26/12/2022.
+   These "Sheet 1" tabs (with their "Summary" and "Structure" tabs) are Eurostat's own export, unchanged: raw published agency tables
+   (project answers to questions 11, 2 and 3 of 23 December 2026). The authors' reshaped tabs ("STATA", "AIdata") are NOT used for values.
+   Read from the authors' files (their choices, not data): Crosswalk_NACE.xlsx sheets "Nace2" (A1:D72) and "Nace1"; Crosswalk_Countries.xlsx;
+   and the pairs (column "Original" -> column "ExpBrkDwn") of the AIdata sheet, which name the AI industries in the same codes as the
+   crosswalks (only rows whose ExpCountry is a country code are read for the pairs).
+   Optional diagnostic: the current Eurostat release of E_AI_PANY 2021 by the Eurostat dissemination API, compared with Sheet 1; not used.
+
+5. TRANSLATION OF EU_AI_Analysis.do (Table 1 part), in its order
+   Firm file: values ":" -> missing; drop a row if all seven size classes are missing; then missing -> 0; keep rows whose NACE code is in
+   Nace2 crosswalk (inner merge); country labels -> codes by Crosswalk_Countries (every data country must be in it; crosswalk-only countries
+   are dropped); sum the seven counts by country x NACE_AI; drop NACE_AI empty.
+   Education file: ":" -> missing; drop if all three 2012 values missing OR all three 2020 values missing; missing -> 0; every NACE code must
+   be in Nace1 crosswalk (empty NACECodes rows of the crosswalk removed first); mean by GEO code x NACE_AI; divide by 100; primary = 1 -
+   (levels 3-8) where primary == 0; drop NACE_AI empty.
+   AI file: E_AI_PANY ":" -> missing; AI = E_AI_PANY / 100; industry via the Original -> ExpBrkDwn pairs.
+   Join: AI cells (left) with firm table and education table on country x industry, keeping unmatched cells of both sides (they have a
+   missing AI value or a missing X and leave the regression by themselves).
+   Share_firms50tertiary = (50-74% + 75%+) / (sum of the seven classes); missing when the sum is 0 or the cell has no firm data.
+   TertiaryL_5_82012 = (levels 3-8, 2012) - (levels 3-4, 2012), after the zero fill (so a cell with both missing gets 0, as in Stata).
+   Drop country EU27_2020. Other countries in both files (EU and non-EU) stay.
+   Precision: Stata stores AI_adoption_main, Share_firms50tertiary, Share_firms25/10tertiary and TertiaryL_5_82012 as float (single
+   precision, `generate` with no type); the imported values, sums and means are double. Primary: cast those generated variables to
+   float32, then compute regressions and means in double. Diagnostic: everything double; the two must be less than 0.000005 apart in
+   each share (as fractions).
+   Regressions: column 1 and 4 OLS with HC1 robust errors (Stata `regress, robust`). Columns 2, 3, 5, 6: OLS with country and industry
+   dummies, equivalent to reghdfe absorb(country industry); singleton groups dropped iteratively before the fit (reghdfe default);
+   robust errors HC1 with degrees of freedom N - rank(full design). R2 of the full design.
+
+6. TESTS THAT MUST FAIL (in test/)
+   - The column (1) coefficient (no fixed effects) in the 34.5 formula gives a share outside the band.
+   - AI values shuffled across cells (fixed seed) give a column (2) share outside the band.
+   - A planted change in the check file (target moved by 10 percent) makes its check fail.
+   - Skipping the zero fill of the education file changes N away from 267, or the coefficient away from 0.084 (expected; reported).
+
+7. FREE INTERMEDIATE TARGETS (authors' outputs in Replication/Output/, compared after our run, never read by the pipeline)
+   - Eurostat_Tertiary_Education_Firm2021.dta (101 cells): our firm counts by country x industry, cell by cell.
+   - Eurostat_Education.dta (370 cells): our education shares, cell by cell.
+   - Log_file.log: the two `sum` outputs before Table 1 (N, mean of AI, tertiary, firms >50%) and the six regressions (coef, SE, N, R2).
+   - Table1.rtf.
+   - Comparison of our Sheet 1 values with the authors' STATA / AIdata tabs (shows that their reshape did not change values).
+
+8. WHAT I HAD SEEN BEFORE WRITING THIS
+   The paper's Table 1 (all cells) and section 3.2; the do-file in full for Table 1; the structure (headers, first rows) of all Source
+   sheets; the crosswalks; the shapes and storage types of the Output .dta files; the command lines (not the results) of the log.
+   Not seen: any value in the log, the .dta files or Table1.rtf; no number of ours.
+
+9. COMPUTER
+   Python 3.11 (anaconda), pandas 2.2.3, numpy 1.26.4, openpyxl 3.1.5, statsmodels 0.14.6. No Stata.
+
+ADDED 2026-12-26 (after the first run; nothing above changed):
+- Test "skipping the zero fill" (point 6) did not change Table 1: no cell of the 267 has a zero-filled education value. My expectation
+  was wrong; the test is kept as an information line, not counted. Two wrong variants were added to test/test_must_fail.py instead:
+  education of 2020 in place of 2012, and only the class "75 percent or over" counted as "more than half".
+- The optional Eurostat API diagnostic (point 4): the current release of ISOC_EB_AIN2 (updated 2026-12-10) no longer has E_AI_PANY
+  for 2021 under that code (the purposes indicator is now E_AI_P1ANY, with a different list of purposes). No comparison was possible;
+  the release used stays the one pinned by the authors' export (updated 05/01/2023, extracted 26/03/2023).
+
+NOTE ON THIS PUBLIC COPY (2026-12-26): the sentence of Section 3.2 quoted in point 2 is given here in other words, so that no
+sentence of the paper is copied. Nothing else differs from the note written before the first run.

@@ -1,0 +1,7 @@
+__pycache__/
+*.pdf
+*.zip
+*.rar
+*.xlsx
+*.dta
+improved/out/analysis_cells.csv
