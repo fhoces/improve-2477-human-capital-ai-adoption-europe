@@ -5,8 +5,8 @@
 | Study | The Role of Human-Capital in Artificial Intelligence Adoption |
 | Authors | Björn Brey and Erik van der Marel, 2024 |
 | Version used | Published version, Economics Letters 244 (2024) 111949, https://doi.org/10.1016/j.econlet.2024.111949 |
-| Census score before | 4 of 7: licensed software. The authors' data and code are public on the page of the author Björn Brey, and the code is written for Stata, which is paid software |
-| Census score after | 7 of 7: the chain runs in free software from Eurostat's published tables, and both shares fall within 4 percent of the printed values; marks "34.41 and 50.12 against 34.5 and 50.2: inside the band, not equal at the printed digit" and "Eurostat values from the agency's exports in the authors' archive" |
+| Census score before | 3 of 6: licensed software. The authors' data and code are public on the page of the author Björn Brey, and the code is written for Stata, which is paid software |
+| Census score after | 6 of 6: the chain runs in free software from Eurostat's published tables, and both shares fall within 4 percent of the printed values; marks "34.41 and 50.12 against 34.5 and 50.2: inside the band, not equal at the printed digit" and "Eurostat values from the agency's exports in the authors' archive" |
 | Date | 26 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 5.81 dollars at API list prices: 3.02 for the searches, the code and its checks and 2.79 for the second check and this repository |
